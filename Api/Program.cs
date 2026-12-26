@@ -1,7 +1,9 @@
 
 using System.Text;
 using Base;
+using Base.Api;
 using Base.Database;
+using Core;
 using Core.Abstractions;
 using Core.Authentication;
 using Core.Users;
@@ -11,20 +13,18 @@ using Infra.Database.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
-using Infra;
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi;
-using Core;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 
-
-builder.Services.AddControllers().AddJsonOptions(opts => opts.JsonSerializerOptions.AddValueObjectsJsonConverters());
-builder.Services.AddOpenApi(opts =>
+builder.Services.AddControllers().AddJsonOptions(opts =>
 {
-    opts.AddSchemaTransformer<TextSchemaTransformer>();
+    opts.JsonSerializerOptions.AddValueObjectsJsonConverters();
+    opts.JsonSerializerOptions.Converters.Add(new OptionalJsonConverterFactory());
 });
+
+OpenApiRegistration.Add(builder.Services);
+
 services.AddProblemDetails();
 //services.AddExceptionHandler<CustomExceptionHandler>();
 services.AddAuthentication()
@@ -50,6 +50,7 @@ services.AddScoped<UserLogin>();
 services.AddScoped<ITokenProvider, TokenProvider>();
 
 services.AddScoped<CreateUser>();
+services.AddScoped<UpdateUser>();
 services.AddScoped<IUserRepository, UserRepository>();
 services.AddScoped<IPasswordHasher, PasswordHasher>();
 
@@ -68,21 +69,3 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-
-public sealed class TextSchemaTransformer : IOpenApiSchemaTransformer
-{
-    public Task TransformAsync(
-        OpenApiSchema schema,
-        OpenApiSchemaTransformerContext context,
-        CancellationToken cancellationToken)
-    {
-        if (!typeof(Text).IsAssignableFrom(context.JsonTypeInfo.Type))
-            return Task.CompletedTask;
-
-        schema.Type = JsonSchemaType.String;
-        schema.Properties?.Clear();
-        schema.Required?.Clear();
-
-        return Task.CompletedTask;
-    }
-}

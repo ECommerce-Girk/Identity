@@ -9,7 +9,7 @@ namespace Api.Controllers;
 public class UserController : ControllerBase
 {
     [HttpPost("api/v1/users")]
-    [ProducesResponseType(typeof(CreateUserResponse), 201)]
+    [ProducesResponseType(typeof(UserResponse), 201)]
     public async Task<IActionResult> CreateUser(
         [FromBody] CreateUserRequest request,
         [FromServices] CreateUser cmd,
@@ -24,8 +24,31 @@ public class UserController : ControllerBase
 
         var cmdResult = await cmd.Execute(cmdInput, ct);
 
-        var response = new CreateUserResponse(cmdResult.Id, cmdResult.Email);
+        var response = new UserResponse(cmdResult.Id, cmdResult.Email);
 
         return Created("api/v1/users/" + cmdResult.Id, response);
+    }
+
+    [HttpPut("api/v1/users/{id}")]
+    [ProducesResponseType(typeof(UserResponse), 200)]
+    public async Task<IActionResult> UpdateUser(
+        [FromRoute] Guid id,
+        [FromBody] UpdateUserRequest request,
+        [FromServices] UpdateUser cmd,
+        CancellationToken ct)
+    {
+        var cmdInput = new UpdateUserModel()
+        {
+            Id = id,
+            Email = request.Email,
+            Name = request.Name,
+            Password = request.Password
+        };
+
+        var cmdResult = await cmd.Execute(cmdInput, ct);
+
+        var response = new UserResponse(cmdResult.Id, cmdResult.Email);
+
+        return Ok(response);
     }
 }

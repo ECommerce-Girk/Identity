@@ -10,7 +10,7 @@ namespace Api.Controllers;
 public class AuthenticationController : ControllerBase
 {
     [HttpPost("api/login")]
-    [ProducesResponseType(typeof(CreateUserResponse), 201)]
+    [ProducesResponseType(typeof(UserResponse), 201)]
     public async Task<IActionResult> Login(
         [FromServices] UserLogin cmd,
         [FromBody] UserLoginRequest request,
