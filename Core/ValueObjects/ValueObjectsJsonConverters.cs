@@ -3,6 +3,7 @@ using Base;
 using Core.ValueObjects;
 
 namespace Core;
+
 public static class ValueObjectsJsonConverters
 {
     public static void AddValueObjectsJsonConverters(this JsonSerializerOptions options)

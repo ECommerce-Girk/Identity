@@ -6,8 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <WarningsAsErrors>$(WarningsAsErrors);CS8714</WarningsAsErrors>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Base" Version="2611.21.14" />
+    <PackageReference Include="Base" Version="2612.26.15" />
   </ItemGroup>
 
 </Project>
