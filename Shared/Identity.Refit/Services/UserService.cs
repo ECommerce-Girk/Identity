@@ -7,7 +7,7 @@ namespace Identity.Refit;
 
 public class UserService (IUserApi _api) : IUserService
 {
-    public async Task<CreateUserResponse> CreateUser(CreateUserRequest request)
+        public async Task<UserResponse> CreateUser(CreateUserRequest request)
     {
         try
         {
@@ -19,6 +19,20 @@ public class UserService (IUserApi _api) : IUserService
             throw;
         }
     }
+
+    public async Task<UserResponse> UpdateUser(Guid id, UpdateUserRequest request)
+    {
+        try
+        {
+            return await _api.UpdateUser(id, request);
+        }
+        catch (ApiException ex)
+        {
+            HandleException(ex);
+            throw;
+        }
+    }
+
 
     private void HandleException(ApiException ex)
     {

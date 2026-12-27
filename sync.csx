@@ -1,4 +1,4 @@
-#r "nuget: Tools, 2611.23.10"
+#r "nuget: Tools, 2612.27.12"
 
 using Tools;
 

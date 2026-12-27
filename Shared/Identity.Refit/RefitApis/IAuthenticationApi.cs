@@ -1,5 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using Base;
 using Refit;
+using System.Threading.Tasks;
 using Identity.Sdk;
 
 namespace Identity.Refit;
@@ -7,5 +8,5 @@ namespace Identity.Refit;
 public interface IAuthenticationApi
 {
 	[Post("api/login")]
-	Task<CreateUserResponse> Login([Body] UserLoginRequest request);
+	Task<UserResponse> Login([Body] UserLoginRequest request);
 }

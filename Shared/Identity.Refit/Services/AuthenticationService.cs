@@ -7,7 +7,7 @@ namespace Identity.Refit;
 
 public class AuthenticationService (IAuthenticationApi _api) : IAuthenticationService
 {
-    public async Task<CreateUserResponse> Login(UserLoginRequest request)
+        public async Task<UserResponse> Login(UserLoginRequest request)
     {
         try
         {
@@ -19,6 +19,7 @@ public class AuthenticationService (IAuthenticationApi _api) : IAuthenticationSe
             throw;
         }
     }
+
 
     private void HandleException(ApiException ex)
     {

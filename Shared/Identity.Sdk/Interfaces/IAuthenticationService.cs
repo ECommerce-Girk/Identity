@@ -1,8 +1,9 @@
-﻿using System.Threading.Tasks;
+﻿using Base;
+using System.Threading.Tasks;
 
 namespace Identity.Sdk;
 
 public interface IAuthenticationService
 {
-	Task<CreateUserResponse> Login(UserLoginRequest request);
+	Task<UserResponse> Login(UserLoginRequest request);
 }
